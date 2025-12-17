@@ -25,6 +25,7 @@ const ProfilePage = () => {
     }, [navigate]);
 
     const handleTitleChange = (newTitle) => {
+        console.log("Setting title to:", newTitle);
         setTitle(newTitle);
         if (user) {
             localStorage.setItem(`ggc-title-${user.uid}`, newTitle);
@@ -78,8 +79,13 @@ const ProfilePage = () => {
                                 {['Mr.', 'Ms.', 'Mrs.', 'Mx.'].map((opt) => (
                                     <button
                                         key={opt}
+                                        type="button"
                                         className={`title-btn ${title === opt ? 'active' : ''}`}
-                                        onClick={() => handleTitleChange(opt)}
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            handleTitleChange(opt);
+                                        }}
                                     >
                                         {opt}
                                     </button>
