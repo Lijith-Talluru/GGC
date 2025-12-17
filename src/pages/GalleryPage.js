@@ -1,26 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '../firebase';
 import './GalleryPage.css';
-
-// List of allowed admin emails
-const ADMIN_EMAILS = [
-  'admin@googlegenesisclub.com',
-  'lijith@googlegenesisclub.com',
-  'talluru.lijith@gmail.com',
-  'tallurulijith2005@gmail.com',
-  // Add more admin emails here
-];
 
 const GalleryPage = () => {
   const [photos, setPhotos] = useState([]);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [user, setUser] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
   const [photoTitle, setPhotoTitle] = useState('');
   const [photoDescription, setPhotoDescription] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+
+  // For now, let's treat everyone as non-admin or perhaps auto-admin if you want to keep upload capability open.
+  // Since 'auth' is being removed, we cannot check user credentials.
+  // If you want to REMOVE upload capability entirely, set this to false.
+  // If you want everyone to upload (unsafe but possible), set to true.
+  // Based on "remove login logic", I'll set it to false so it's a view-only gallery for now. 
+  // If you want to re-enable global uploads, change this to true.
+  const isAdmin = false;
 
   useEffect(() => {
     // Load photos from localStorage
@@ -28,20 +23,6 @@ const GalleryPage = () => {
     if (savedPhotos) {
       setPhotos(JSON.parse(savedPhotos));
     }
-
-    // Listen for authentication state changes
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      if (currentUser && ADMIN_EMAILS.includes(currentUser.email)) {
-        setIsAdmin(true);
-        localStorage.setItem('ggc-admin-logged-in', 'true');
-      } else {
-        setIsAdmin(false);
-        localStorage.removeItem('ggc-admin-logged-in');
-      }
-    });
-
-    return () => unsubscribe();
   }, []);
 
   const handleFileSelect = (e) => {
@@ -55,7 +36,7 @@ const GalleryPage = () => {
 
   const handlePhotoUpload = async (e) => {
     e.preventDefault();
-    
+
     if (!selectedFile || !photoTitle.trim()) {
       alert('Please select a file and enter a title.');
       return;
@@ -85,7 +66,7 @@ const GalleryPage = () => {
         setPhotoTitle('');
         setPhotoDescription('');
         document.getElementById('photo-upload').value = '';
-        
+
         alert('Photo uploaded successfully!');
       };
       reader.readAsDataURL(selectedFile);
@@ -119,27 +100,6 @@ const GalleryPage = () => {
         <div className="container">
           <h1>📸 Gallery</h1>
           <p>Capturing moments from our Google Genesis Club journey</p>
-          
-          {/* Admin Controls */}
-          <div className="admin-controls">
-            {!user ? (
-              <div className="login-prompt">
-                <p>Please log in to access admin features</p>
-                <a href="/login" className="login-link">Login</a>
-              </div>
-            ) : !isAdmin ? (
-              <div className="access-denied">
-                <p>❌ Access Denied</p>
-                <p>Only authorized administrators can upload photos.</p>
-                <p>Current user: {user.email}</p>
-              </div>
-            ) : (
-              <div className="admin-panel">
-                <span className="admin-status">👑 Admin Mode</span>
-                <span className="admin-email">Logged in as: {user.email}</span>
-              </div>
-            )}
-          </div>
         </div>
       </div>
 
@@ -159,7 +119,7 @@ const GalleryPage = () => {
                   required
                 />
               </div>
-              
+
               <div className="form-group">
                 <label htmlFor="photo-title">Title:</label>
                 <input
@@ -171,7 +131,7 @@ const GalleryPage = () => {
                   required
                 />
               </div>
-              
+
               <div className="form-group">
                 <label htmlFor="photo-description">Description (Optional):</label>
                 <textarea
@@ -182,10 +142,10 @@ const GalleryPage = () => {
                   rows="3"
                 />
               </div>
-              
+
               <div className="form-actions">
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   className="upload-btn"
                   disabled={isUploading}
                   onClick={handlePhotoUpload}
@@ -203,8 +163,8 @@ const GalleryPage = () => {
             <div className="no-photos">
               <h3>No photos yet!</h3>
               <p>
-                {isAdmin 
-                  ? "Upload some photos to get started." 
+                {isAdmin
+                  ? "Upload some photos to get started."
                   : "Check back soon for photos from our events and activities."
                 }
               </p>
@@ -219,10 +179,10 @@ const GalleryPage = () => {
                     {photo.description && <p>{photo.description}</p>}
                   </div>
                 </div>
-                
+
                 {isAdmin && (
                   <div className="admin-actions">
-                    <button 
+                    <button
                       className="delete-btn"
                       onClick={() => handleDeletePhoto(photo.id)}
                     >

@@ -17,7 +17,7 @@ const TechTeamDetailPage = React.lazy(() => import('./pages/TechTeamDetailPage')
 const NonTechTeamDetailPage = React.lazy(() => import('./pages/NonTechTeamDetailPage'));
 const ContactPage = React.lazy(() => import('./pages/ContactPage'));
 const GalleryPage = React.lazy(() => import('./pages/GalleryPage'));
-const LoginPage = React.lazy(() => import('./pages/LoginPage'));
+
 
 function App() {
 
@@ -51,7 +51,7 @@ function App() {
           <Route path="/welcome" element={<WelcomePage />} />
 
           {/* Login page with minimal layout */}
-          <Route path="/login" element={<LoginPage />} />
+
 
           {/* All other pages with header/footer layout */}
           <Route path="/home" element={
