@@ -74,12 +74,7 @@ function App() {
                 <main className="main-content">
                   <AboutPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -92,12 +87,7 @@ function App() {
                 <main className="main-content">
                   <EventsPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -110,12 +100,7 @@ function App() {
                 <main className="main-content">
                   <TeamPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -128,12 +113,7 @@ function App() {
                 <main className="main-content">
                   <AdvisorsDetailPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -146,12 +126,7 @@ function App() {
                 <main className="main-content">
                   <CoreTeamDetailPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -164,12 +139,7 @@ function App() {
                 <main className="main-content">
                   <TechTeamDetailPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -182,12 +152,7 @@ function App() {
                 <main className="main-content">
                   <NonTechTeamDetailPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -200,12 +165,7 @@ function App() {
                 <main className="main-content">
                   <TeamMemberPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -218,12 +178,7 @@ function App() {
                 <main className="main-content">
                   <GalleryPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -236,12 +191,7 @@ function App() {
                 <main className="main-content">
                   <ContactPage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
+
                 <Footer />
               </div>
             </div>
@@ -255,12 +205,6 @@ function App() {
                 <main className="main-content">
                   <HomePage />
                 </main>
-                <button
-                  className="easter-egg-hotspot"
-                  aria-label="Easter Egg Hotspot"
-                  title=" "
-                  onClick={playChime}
-                />
                 <Footer />
               </div>
             </div>
