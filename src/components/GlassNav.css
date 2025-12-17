@@ -4,7 +4,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 25px;
   padding: 8px;
-  box-shadow: 
+  box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
   transition: all 0.3s ease;
@@ -57,7 +57,7 @@
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 
+  box-shadow:
     0 8px 25px rgba(0, 0, 0, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
@@ -67,7 +67,7 @@
   color: white;
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 
+  box-shadow:
     0 8px 25px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
@@ -95,14 +95,16 @@
 /* Touch-friendly interactions */
 @media (hover: none) and (pointer: coarse) {
   .glass-nav-item {
-    min-height: 44px; /* iOS touch target minimum */
+    min-height: 44px;
+    /* iOS touch target minimum */
     padding: 12px 20px;
   }
-  
+
   .glass-nav-item:hover {
-    transform: none; /* Disable hover effects on touch devices */
+    transform: none;
+    /* Disable hover effects on touch devices */
   }
-  
+
   .glass-nav-item:active {
     transform: scale(0.98);
     background: rgba(255, 255, 255, 0.2);
@@ -137,7 +139,7 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 15px;
   padding: 8px;
-  box-shadow: 
+  box-shadow:
     0 20px 40px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   min-width: 180px;
@@ -145,14 +147,19 @@
   visibility: hidden;
   transform: translateY(-10px);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 1000;
+  z-index: -1;
+  /* Prevent capturing clicks when closed */
   margin-top: 8px;
+  pointer-events: none;
+  /* Double protection */
 }
 
 .dropdown-menu.open {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  z-index: 1000;
+  pointer-events: auto;
 }
 
 .dropdown-item {
@@ -194,7 +201,7 @@
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.3);
   transform: translateX(4px);
-  box-shadow: 
+  box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
@@ -204,7 +211,7 @@
   color: white;
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 
+  box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
