@@ -74,7 +74,6 @@ const LoginPage = () => {
 
             <div className="login-card">
                 <div className="login-header">
-                    <div className="login-logo">🚀</div>
                     <h1 className="login-title">Welcome Back</h1>
                     <p className="login-subtitle">Sign in to continue to Google Genesis Club</p>
                 </div>
