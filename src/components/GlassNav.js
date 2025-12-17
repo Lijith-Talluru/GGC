@@ -85,17 +85,18 @@ const GlassNav = ({ onItemClick }) => {
                 onMouseEnter={handleTeamMouseEnter}
                 onMouseLeave={handleTeamMouseLeave}
               >
-                <Link
-                  to={item.path}
-                  className={`glass-nav-item ${location.pathname === item.path ? 'active' : ''}`}
+                <div
+                  className={`glass-nav-item ${location.pathname.startsWith(item.path) ? 'active' : ''}`}
                   onClick={(e) => {
-                    handleItemClick();
+                    e.preventDefault();
+                    e.stopPropagation();
                     handleTeamClick();
                   }}
+                  style={{ cursor: 'pointer' }}
                 >
                   {item.label}
                   <span className="dropdown-arrow">▼</span>
-                </Link>
+                </div>
                 <div className={`dropdown-menu ${isTeamDropdownOpen ? 'open' : ''}`}>
                   {item.dropdownItems.map((dropdownItem) => (
                     <Link
