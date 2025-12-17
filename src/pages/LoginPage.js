@@ -2,7 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 
 import { auth, googleProvider } from '../firebase';
-import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
+import {
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signInWithPopup
+} from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
 import './LoginPage.css';
 
@@ -12,6 +16,7 @@ const LoginPage = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const [isSignUp, setIsSignUp] = useState(false);
 
     useEffect(() => {
         // Hide global scrollbar for clean full-screen look
@@ -21,17 +26,25 @@ const LoginPage = () => {
         };
     }, []);
 
-    const handleEmailLogin = async (e) => {
+    const handleAuth = async (e) => {
         e.preventDefault();
         setError('');
         setLoading(true);
         try {
-            await signInWithEmailAndPassword(auth, email, password);
-            // Determine redirect based on email (optional)
+            if (isSignUp) {
+                await createUserWithEmailAndPassword(auth, email, password);
+            } else {
+                await signInWithEmailAndPassword(auth, email, password);
+            }
+            // Navigate to home on success
             navigate('/');
         } catch (err) {
             console.error(err);
-            setError('Invalid email or password. Please try again.');
+            if (isSignUp) {
+                setError('Failed to create account. Email might be in use or password too weak.');
+            } else {
+                setError('Invalid email or password. Please try again.');
+            }
         } finally {
             setLoading(false);
         }
@@ -51,8 +64,6 @@ const LoginPage = () => {
         }
     };
 
-
-
     return (
         <div className="login-page">
             {/* Animated Background Orbs */}
@@ -62,8 +73,14 @@ const LoginPage = () => {
 
             <div className="login-card">
                 <div className="login-header">
-                    <h1 className="login-title">Welcome Back</h1>
-                    <p className="login-subtitle">Sign in to continue to Google Genesis Club</p>
+                    <h1 className="login-title">
+                        {isSignUp ? 'Create Account' : 'Welcome Back'}
+                    </h1>
+                    <p className="login-subtitle">
+                        {isSignUp
+                            ? 'Sign up to join the Google Genesis Club'
+                            : 'Sign in to continue to Google Genesis Club'}
+                    </p>
                 </div>
 
                 {error && (
@@ -72,7 +89,7 @@ const LoginPage = () => {
                     </div>
                 )}
 
-                <form onSubmit={handleEmailLogin}>
+                <form onSubmit={handleAuth}>
                     <div className="input-group">
                         <label className="input-label">Email Address</label>
                         <input
@@ -98,9 +115,26 @@ const LoginPage = () => {
                     </div>
 
                     <button type="submit" className="login-btn btn-primary" disabled={loading}>
-                        {loading ? <div className="loading-spinner" /> : 'Sign In'}
+                        {loading ? (
+                            <div className="loading-spinner" />
+                        ) : (
+                            isSignUp ? 'Sign Up' : 'Sign In'
+                        )}
                     </button>
                 </form>
+
+                <div className="auth-toggle-container">
+                    <p className="auth-toggle-text">
+                        {isSignUp ? "Already have an account?" : "Don't have an account?"}
+                        <button
+                            className="toggle-link"
+                            onClick={() => setIsSignUp(!isSignUp)}
+                            type="button"
+                        >
+                            {isSignUp ? " Sign In" : " Sign Up"}
+                        </button>
+                    </p>
+                </div>
 
                 <div className="divider">
                     <span>Or continue with</span>
@@ -114,10 +148,8 @@ const LoginPage = () => {
                         disabled={loading}
                     >
                         <FcGoogle size={22} />
-                        <span>Sign in with Google</span>
+                        <span>{isSignUp ? 'Sign up with Google' : 'Sign in with Google'}</span>
                     </button>
-
-
                 </div>
             </div>
         </div>
