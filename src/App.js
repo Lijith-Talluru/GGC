@@ -55,8 +55,17 @@ function App() {
           {/* Login page with minimal layout */}
           <Route path="/login" element={<LoginPage />} />
 
-          {/* Login page with minimal layout */}
-
+          <Route path="/profile" element={
+            <div className="App">
+              <div className="app-content">
+                <Header />
+                <main className="main-content">
+                  <ProfilePage />
+                </main>
+                <Footer />
+              </div>
+            </div>
+          } />
 
           {/* All other pages with header/footer layout */}
           <Route path="/home" element={
@@ -197,18 +206,6 @@ function App() {
                   <ContactPage />
                 </main>
 
-                <Footer />
-              </div>
-            </div>
-          } />
-
-          <Route path="/profile" element={
-            <div className="App">
-              <div className="app-content">
-                <Header />
-                <main className="main-content">
-                  <ProfilePage />
-                </main>
                 <Footer />
               </div>
             </div>
