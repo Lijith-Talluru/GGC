@@ -18,6 +18,7 @@ const NonTechTeamDetailPage = React.lazy(() => import('./pages/NonTechTeamDetail
 const ContactPage = React.lazy(() => import('./pages/ContactPage'));
 const GalleryPage = React.lazy(() => import('./pages/GalleryPage'));
 const LoginPage = React.lazy(() => import('./pages/LoginPage'));
+const ProfilePage = React.lazy(() => import('./pages/ProfilePage'));
 
 
 function App() {
@@ -196,6 +197,18 @@ function App() {
                   <ContactPage />
                 </main>
 
+                <Footer />
+              </div>
+            </div>
+          } />
+
+          <Route path="/profile" element={
+            <div className="App">
+              <div className="app-content">
+                <Header />
+                <main className="main-content">
+                  <ProfilePage />
+                </main>
                 <Footer />
               </div>
             </div>
