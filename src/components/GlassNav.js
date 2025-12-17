@@ -21,8 +21,8 @@ const GlassNav = ({ onItemClick }) => {
     { path: '/home', label: 'Home' },
     { path: '/about', label: 'About' },
     { path: '/events', label: 'Events' },
-    { 
-      path: '/team', 
+    {
+      path: '/team',
       label: 'Team',
       hasDropdown: true,
       dropdownItems: [
@@ -34,7 +34,10 @@ const GlassNav = ({ onItemClick }) => {
     },
     { path: '/gallery', label: 'Gallery' },
     { path: '/contact', label: 'Contact' },
-    ...(!isLoggedIn ? [{ path: '/login', label: 'Login' }] : [])
+    ...(isLoggedIn
+      ? [{ path: '/profile', label: 'Profile' }]
+      : [{ path: '/login', label: 'Login' }]
+    )
   ];
 
   const handleItemClick = () => {
@@ -77,7 +80,7 @@ const GlassNav = ({ onItemClick }) => {
         {navItems.map((item) => (
           <div key={item.path} className="nav-item-wrapper">
             {item.hasDropdown ? (
-              <div 
+              <div
                 className="dropdown-container"
                 onMouseEnter={handleTeamMouseEnter}
                 onMouseLeave={handleTeamMouseLeave}
