@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FcGoogle } from 'react-icons/fc';
-import { SiGithub } from 'react-icons/si';
-import { auth, googleProvider, githubProvider } from '../firebase';
+
+import { auth, googleProvider } from '../firebase';
 import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
 import './LoginPage.css';
@@ -51,19 +51,7 @@ const LoginPage = () => {
         }
     };
 
-    const handleGithubLogin = async () => {
-        setError('');
-        setLoading(true);
-        try {
-            await signInWithPopup(auth, githubProvider);
-            navigate('/');
-        } catch (err) {
-            console.error(err);
-            setError('GitHub sign-in failed. Please try again.');
-        } finally {
-            setLoading(false);
-        }
-    };
+
 
     return (
         <div className="login-page">
@@ -129,15 +117,7 @@ const LoginPage = () => {
                         <span>Sign in with Google</span>
                     </button>
 
-                    <button
-                        type="button"
-                        className="login-btn btn-social"
-                        onClick={handleGithubLogin}
-                        disabled={loading}
-                    >
-                        <SiGithub size={22} />
-                        <span>Sign in with GitHub</span>
-                    </button>
+
                 </div>
             </div>
         </div>
