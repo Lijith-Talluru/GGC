@@ -5,9 +5,8 @@ import { auth, googleProvider } from '../firebase';
 import {
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
-    signInWithRedirect,
-    getRedirectResult
-} from 'firebase/auth';
+    signInWithPopup
+} from 'firebase/auth'; // Removed signInWithRedirect and getRedirectResult
 import { useNavigate } from 'react-router-dom';
 import './LoginPage.css';
 
@@ -22,26 +21,10 @@ const LoginPage = () => {
     useEffect(() => {
         // Hide global scrollbar for clean full-screen look
         document.body.style.overflow = 'hidden';
-
-        // Check for redirect result on load
-        const checkRedirect = async () => {
-            try {
-                const result = await getRedirectResult(auth);
-                if (result) {
-                    console.log("Redirect login success:", result);
-                    navigate('/');
-                }
-            } catch (error) {
-                console.error("Redirect login error details:", error);
-                setError(error.message || 'Google sign-in failed during redirect.');
-            }
-        };
-        checkRedirect();
-
         return () => {
             document.body.style.overflow = 'auto';
         };
-    }, [navigate]);
+    }, []);
 
     const handleAuth = async (e) => {
         e.preventDefault();
@@ -71,11 +54,15 @@ const LoginPage = () => {
         setError('');
         setLoading(true);
         try {
-            await signInWithRedirect(auth, googleProvider);
-            // No navigate('/') here, the redirect happens automatically
+            await signInWithPopup(auth, googleProvider);
+            navigate('/');
         } catch (err) {
             console.error("Google login error:", err);
-            setError('Google sign-in failed. ' + err.message);
+            if (err.message.includes("closed-by-user") || err.code === "auth/popup-closed-by-user") {
+                setError("Sign-in cancelled by user.");
+            } else {
+                setError('Google sign-in failed. ' + err.message);
+            }
             setLoading(false);
         }
     };
