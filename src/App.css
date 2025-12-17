@@ -25,65 +25,7 @@ body.no-bg {
 /* Subtle overlay for better text readability */
 body::before { display: none; }
 
-/* Thanos snap effect */
-body.thanos-mode {
-  filter: grayscale(0.7) brightness(0.95);
-}
 
-.thanos-vanish {
-  animation: thanosVanish 1.2s ease-in forwards;
-}
-
-@keyframes thanosVanish {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-.dust-away {
-  position: relative;
-  animation: dustFade 0.9s ease-out var(--dust-delay, 0s) forwards,
-             dustDrift 1.4s ease-in var(--dust-delay, 0s) forwards;
-}
-
-@keyframes dustFade {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes dustDrift {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  100% { transform: translate3d(40px, -20px, 0) rotate(8deg); }
-}
-
-.dust-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10000;
-}
-
-.dust-particle {
-  position: absolute;
-  background: #ffffff;
-  border-radius: 50%;
-  opacity: 0.95;
-  transform: translate3d(0, 0, 0);
-  animation-name: dustParticleFade, dustParticleDrift;
-  animation-timing-function: ease-out, ease-in;
-  animation-iteration-count: 1, 1;
-  will-change: transform, opacity;
-}
-
-@keyframes dustParticleFade {
-  0% { opacity: 0.95; }
-  70% { opacity: 0.5; }
-  100% { opacity: 0; }
-}
-
-@keyframes dustParticleDrift {
-  0% { transform: translate3d(0, 0, 0) rotate(0); filter: blur(0px); }
-  100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)); filter: blur(1.8px); }
-}
 
 body.no-bg::before {
   display: none;
@@ -97,29 +39,7 @@ body.no-bg::before {
   overflow: hidden;
 }
 
-.easter-egg-hotspot {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  width: 40px;
-  height: 40px;
-  opacity: 0.18;
-  background: radial-gradient(circle at 60% 40%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.25) 35%, rgba(255,255,255,0.05) 70%, transparent 100%);
-  border: none;
-  cursor: pointer;
-  z-index: 10000;
-  border-radius: 50%;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
 
-.easter-egg-hotspot:focus {
-  outline: none;
-}
-
-.easter-egg-hotspot:hover {
-  opacity: 0.6;
-  transform: scale(1.05);
-}
 
 /* Prism Background */
 .prism-background {
