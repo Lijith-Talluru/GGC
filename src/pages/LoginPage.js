@@ -5,7 +5,8 @@ import { auth, googleProvider } from '../firebase';
 import {
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
-    signInWithPopup
+    signInWithRedirect,
+    getRedirectResult
 } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
 import './LoginPage.css';
@@ -21,10 +22,26 @@ const LoginPage = () => {
     useEffect(() => {
         // Hide global scrollbar for clean full-screen look
         document.body.style.overflow = 'hidden';
+
+        // Check for redirect result on load
+        const checkRedirect = async () => {
+            try {
+                const result = await getRedirectResult(auth);
+                if (result) {
+                    console.log("Redirect login success:", result);
+                    navigate('/');
+                }
+            } catch (error) {
+                console.error("Redirect login error details:", error);
+                setError(error.message || 'Google sign-in failed during redirect.');
+            }
+        };
+        checkRedirect();
+
         return () => {
             document.body.style.overflow = 'auto';
         };
-    }, []);
+    }, [navigate]);
 
     const handleAuth = async (e) => {
         e.preventDefault();
@@ -39,11 +56,11 @@ const LoginPage = () => {
             // Navigate to home on success
             navigate('/');
         } catch (err) {
-            console.error(err);
+            console.error("Auth error:", err);
             if (isSignUp) {
-                setError('Failed to create account. Email might be in use or password too weak.');
+                setError('Failed to create account. ' + err.message);
             } else {
-                setError('Invalid email or password. Please try again.');
+                setError('Invalid email or password. ' + err.message);
             }
         } finally {
             setLoading(false);
@@ -54,12 +71,11 @@ const LoginPage = () => {
         setError('');
         setLoading(true);
         try {
-            await signInWithPopup(auth, googleProvider);
-            navigate('/');
+            await signInWithRedirect(auth, googleProvider);
+            // No navigate('/') here, the redirect happens automatically
         } catch (err) {
-            console.error(err);
-            setError('Google sign-in failed. Please try again.');
-        } finally {
+            console.error("Google login error:", err);
+            setError('Google sign-in failed. ' + err.message);
             setLoading(false);
         }
     };
