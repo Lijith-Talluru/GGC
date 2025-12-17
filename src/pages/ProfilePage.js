@@ -77,18 +77,25 @@ const ProfilePage = () => {
                             <label>Preferred Title</label>
                             <div className="title-selector">
                                 {['Mr.', 'Ms.', 'Mrs.', 'Mx.'].map((opt) => (
-                                    <button
+                                    <div
                                         key={opt}
-                                        type="button"
+                                        role="button"
+                                        tabIndex={0}
                                         className={`title-btn ${title === opt ? 'active' : ''}`}
                                         onClick={(e) => {
                                             e.preventDefault();
                                             e.stopPropagation();
                                             handleTitleChange(opt);
                                         }}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter' || e.key === ' ') {
+                                                handleTitleChange(opt);
+                                            }
+                                        }}
+                                        style={{ display: 'inline-block', textAlign: 'center', userSelect: 'none' }}
                                     >
                                         {opt}
-                                    </button>
+                                    </div>
                                 ))}
                             </div>
                         </div>
