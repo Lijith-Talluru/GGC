@@ -1,38 +1,366 @@
-.App {
-  text-align: center;
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
+body {
+  font-family: 'Google Sans', 'Roboto', 'Segoe UI', Talisman, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: #ffffff;
+  overflow-x: hidden;
+  background: #0b0c13; /* simple neutral background */
+  position: relative;
+}
+
+html { --scrollP: 0%; }
+
+/* Pages that opt-out of global background */
+body.no-bg {
+  background: #f5f6f8;
+  color: #111827;
+}
+
+/* Subtle overlay for better text readability */
+body::before { display: none; }
+
+/* Thanos snap effect */
+body.thanos-mode {
+  filter: grayscale(0.7) brightness(0.95);
+}
+
+.thanos-vanish {
+  animation: thanosVanish 1.2s ease-in forwards;
+}
+
+@keyframes thanosVanish {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.dust-away {
+  position: relative;
+  animation: dustFade 0.9s ease-out var(--dust-delay, 0s) forwards,
+             dustDrift 1.4s ease-in var(--dust-delay, 0s) forwards;
+}
+
+@keyframes dustFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes dustDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(40px, -20px, 0) rotate(8deg); }
+}
+
+.dust-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.dust-particle {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: 0.95;
+  transform: translate3d(0, 0, 0);
+  animation-name: dustParticleFade, dustParticleDrift;
+  animation-timing-function: ease-out, ease-in;
+  animation-iteration-count: 1, 1;
+  will-change: transform, opacity;
+}
+
+@keyframes dustParticleFade {
+  0% { opacity: 0.95; }
+  70% { opacity: 0.5; }
+  100% { opacity: 0; }
+}
+
+@keyframes dustParticleDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(0); filter: blur(0px); }
+  100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)); filter: blur(1.8px); }
+}
+
+body.no-bg::before {
+  display: none;
+}
+
+/* Prism background replaces the old Google dots pattern */
+
+.App {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.easter-egg-hotspot {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  width: 40px;
+  height: 40px;
+  opacity: 0.18;
+  background: radial-gradient(circle at 60% 40%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.25) 35%, rgba(255,255,255,0.05) 70%, transparent 100%);
+  border: none;
+  cursor: pointer;
+  z-index: 10000;
+  border-radius: 50%;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.easter-egg-hotspot:focus {
+  outline: none;
+}
+
+.easter-egg-hotspot:hover {
+  opacity: 0.6;
+  transform: scale(1.05);
+}
+
+/* Prism Background */
+.prism-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* App Content */
+.app-content {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background: transparent;
+}
+
+.App.team-app {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+.main-content {
+  flex: 1;
+  padding-bottom: 96px; /* Prevent content from merging into footer */
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Responsive Grid */
+.grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #4285f4, #34a853);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(66, 133, 244, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #4285f4;
+  color: #4285f4;
+}
+
+.btn-outline:hover {
+  background: #4285f4;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Section Styles */
+.section {
+  padding: 80px 0;
+  color: #ffffff;
 }
 
-@keyframes App-logo-spin {
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(135deg, #4285f4, #34a853);
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #cccccc;
+  margin-bottom: 50px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Card Styles */
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+/* Animations */
+@keyframes fadeInUp {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(30px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  .section {
+    padding: 60px 0;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .section-subtitle {
+    font-size: 1rem;
+  }
+  
+  .btn {
+    padding: 10px 25px;
+    font-size: 14px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .grid {
+    gap: 1.5rem;
+  }
+}
+
+/* Google-signature colored scrollbar */
+/* WebKit browsers (Chrome, Edge, Safari) */
+html::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* The gradient position shifts with --scrollP for a dynamic effect */
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4285F4 0%, #EA4335 33%, #FBBC04 66%, #34A853 100%);
+  background-size: 100% 400%;
+  background-position-y: var(--scrollP, 0%);
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2a6bf2, #d83b2e, #e2a903, #2f8f49);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4285F4 rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .btn {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+  
+  .card {
+    padding: 15px;
   }
 }

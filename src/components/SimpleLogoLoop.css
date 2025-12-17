@@ -1,0 +1,211 @@
+/* Simple Logo Loop Container */
+.simple-logo-loop-container {
+  width: 100%;
+}
+
+/* Tech Stack Heading */
+.tech-stack-heading {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.tech-stack-heading h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+/* Simple Logo Loop Styles */
+.simple-logo-loop {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.simple-logo-track {
+  display: flex;
+  animation: scrollLeft 35s linear infinite;
+  will-change: transform;
+}
+
+/* Keep animation always running; no pause on hover */
+
+.simple-logo-set {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.simple-logo-item {
+  margin-right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  transition: transform 0.3s ease;
+}
+
+.simple-logo-item:hover {
+  transform: scale(1.1);
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logo-icon svg {
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  transition: all 0.3s ease;
+}
+
+.logo-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  line-height: 1.3;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+}
+
+.simple-logo-item a,
+.simple-logo-item span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 12px;
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+
+.simple-logo-item a:hover .logo-icon {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.simple-logo-item a:hover .logo-icon svg {
+  color: white;
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.6));
+}
+
+.simple-logo-item a:hover .logo-name {
+  color: white;
+}
+
+/* Fade effects */
+.simple-fade-left,
+.simple-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.simple-fade-left {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.simple-fade-right {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tech-stack-heading h3 {
+    font-size: 1.5rem;
+  }
+  
+  .simple-logo-loop {
+    height: 110px;
+  }
+  
+  .simple-logo-item {
+    margin-right: 45px;
+    min-width: 75px;
+  }
+  
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+  
+  .logo-name {
+    font-size: 0.75rem;
+  }
+  
+  .simple-fade-left,
+  .simple-fade-right {
+    width: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-stack-heading h3 {
+    font-size: 1.3rem;
+  }
+  
+  .simple-logo-loop {
+    height: 100px;
+  }
+  
+  .simple-logo-item {
+    margin-right: 35px;
+    min-width: 65px;
+  }
+  
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  
+  .logo-name {
+    font-size: 0.7rem;
+    letter-spacing: 0.3px;
+  }
+  
+  .simple-fade-left,
+  .simple-fade-right {
+    width: 60px;
+  }
+}

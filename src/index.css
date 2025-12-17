@@ -11,3 +11,11 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Ensure full-viewport layout so full-screen overlays/canvas can cover the page */
+html, body, #root {
+  height: 100%;
+}
+.App {
+  min-height: 100%;
+}

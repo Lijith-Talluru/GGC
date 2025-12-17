@@ -1,0 +1,115 @@
+/* LogoLoop Component Styles */
+.logo-loop-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-loop-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: scroll-left 25s linear infinite;
+}
+
+/* Keep animation always running; ignore pause state */
+
+.logo-loop-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.logo-loop-item {
+  flex: none;
+  margin-right: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 40px;
+  transition: transform 0.3s ease;
+}
+
+.logo-loop-item:hover {
+  transform: scale(1.2);
+}
+
+.logo-loop-item svg {
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  transition: all 0.3s ease;
+}
+
+.logo-loop-item a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.logo-loop-item a:hover {
+  opacity: 0.8;
+}
+
+.logo-loop-item a:hover svg {
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.4));
+  color: white;
+}
+
+/* Fade out effect */
+.logo-loop-fade-left,
+.logo-loop-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(24px, 8%, 120px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.logo-loop-fade-left {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.logo-loop-fade-right {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .logo-loop-item {
+    margin-right: 40px;
+    height: 32px;
+    width: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-loop-item {
+    margin-right: 30px;
+    height: 28px;
+    width: 28px;
+  }
+}

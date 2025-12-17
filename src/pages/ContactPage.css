@@ -1,0 +1,49 @@
+.contact-page {
+  padding-top: 0;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #34a853 0%, #fbbc04 50%, #ea4335 100%);
+  color: white;
+  padding: 6rem 0 4rem;
+  text-align: center;
+  
+  /* Google-style background patterns */
+  background-image: 
+    radial-gradient(circle at 25% 75%, rgba(52, 168, 83, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 75% 25%, rgba(251, 188, 4, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(234, 67, 53, 0.2) 0%, transparent 50%);
+}
+
+.page-header .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+.page-header p {
+  font-size: 1.3rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    padding: 3rem 0;
+  }
+  
+  .page-header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .page-header p {
+    font-size: 1.1rem;
+  }
+}
