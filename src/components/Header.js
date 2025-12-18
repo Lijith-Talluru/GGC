@@ -60,19 +60,20 @@ const Header = () => {
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
+        {/* Logo Section - Back on the Left */}
         <div className="logo">
           <Link to="/home" onClick={closeMobileMenu}>
             <img src="/logo.png" alt="Google Genesis Club" className="logo-image" onDoubleClick={handleLogoDoubleClick} />
           </Link>
         </div>
-        
-        {/* Desktop Navigation */}
+
+        {/* Desktop Navigation (Hidden on mobile) */}
         <div className="desktop-nav">
           <GlassNav />
         </div>
 
-        {/* Mobile Hamburger Menu */}
-        <button 
+        {/* Mobile Hamburger Menu - Back on the Right */}
+        <button
           className={`hamburger ${isMobileMenuOpen ? 'active' : ''}`}
           onClick={toggleMobileMenu}
           aria-label="Toggle mobile menu"

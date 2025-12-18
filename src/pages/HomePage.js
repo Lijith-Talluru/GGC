@@ -1,37 +1,52 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
+import HeroScrollVideo from '../components/ui/scroll-animated-video';
 import './HomePage.css';
 
 const HomePage = () => {
   const { t } = useApp();
 
-  const handleAboutClick = (e) => {
-    e.preventDefault();
-    window.location.href = '/about';
-  };
-
-  const handleEventsClick = (e) => {
-    e.preventDefault();
-    window.location.href = '/events';
-  };
-
   return (
-    <div
-      className="home-page"
-      style={{
-        backgroundImage: `url(${process.env.PUBLIC_URL}/home-bg.png?v=2), url(${process.env.PUBLIC_URL}/google-wallpaper.jpg)`
-      }}
-    >
-      <div className="home-cta">
-        <div className="home-cta-inner">
-          <h1 className="home-title">Google Genesis Club</h1>
-          <p className="home-sub">{t('welcomeMessage')}</p>
-          <div className="home-actions">
-            <button className="cta-btn primary" onClick={handleAboutClick}>{t('aboutUs')}</button>
-            <button className="cta-btn secondary" onClick={handleEventsClick}>{t('events')}</button>
-          </div>
+    <div className="home-page-v2">
+      <HeroScrollVideo
+        title="Google Genesis Club"
+        subtitle="Innovation & Excellence"
+        meta="Season 2025"
+        credits={
+          <>
+            <p>Empowered by</p>
+            <p>Google Technologies</p>
+          </>
+        }
+        media="https://assets.mixkit.co/videos/preview/mixkit-stars-in-the-night-sky-loop-animation-14030-large.mp4"
+        overlay={{
+          caption: "MISSION • 2025",
+          heading: "Redefining the Future",
+          paragraphs: [
+            "We are a community of passionate developers, designers, and innovators.",
+            "Join us in building solutions that matter and master technologies that shape the world.",
+          ],
+          extra: (
+            <div className="home-actions-v2">
+              <button className="cta-btn primary" onClick={() => window.location.href = '/events'}>
+                View Events
+              </button>
+              <button className="cta-btn secondary" onClick={() => window.location.href = '/about'}>
+                Learn More
+              </button>
+            </div>
+          ),
+        }}
+        scrollHeightVh={300}
+      />
+
+      {/* Additional sections can go here */}
+      <section className="home-extra-content">
+        <div className="container">
+          <h2>Ready to Ignite?</h2>
+          <p>Join the Genesis Club and be part of the most active tech community on campus.</p>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

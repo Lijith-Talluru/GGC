@@ -63,10 +63,12 @@ const GlassNav = ({ onItemClick }) => {
     }
   };
 
-  const handleTeamClick = () => {
-    if (window.innerWidth <= 768) {
-      setIsTeamDropdownOpen(!isTeamDropdownOpen);
+  const handleTeamClick = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
     }
+    setIsTeamDropdownOpen(!isTeamDropdownOpen);
   };
 
   const handleDropdownItemClick = () => {
