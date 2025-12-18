@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useRef } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Header from './components/Header';
@@ -18,6 +18,8 @@ const NonTechTeamDetailPage = React.lazy(() => import('./pages/NonTechTeamDetail
 const ContactPage = React.lazy(() => import('./pages/ContactPage'));
 const GalleryPage = React.lazy(() => import('./pages/GalleryPage'));
 const LoginPage = React.lazy(() => import('./pages/LoginPage'));
+const SettingsPage = React.lazy(() => import('./pages/SettingsPage'));
+const OnboardingPage = React.lazy(() => import('./pages/OnboardingPage'));
 const ProfilePage = React.lazy(() => import('./pages/ProfilePage'));
 
 
@@ -54,6 +56,20 @@ function App() {
 
           {/* Login page with minimal layout */}
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/onboarding" element={<OnboardingPage />} />
+
+
+          <Route path="/settings" element={
+            <div className="App">
+              <div className="app-content">
+                <Header />
+                <main className="main-content">
+                  <SettingsPage />
+                </main>
+                <Footer />
+              </div>
+            </div>
+          } />
 
           <Route path="/profile" element={
             <div className="App">

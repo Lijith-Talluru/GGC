@@ -54,7 +54,6 @@
 
 .glass-nav-item:hover {
   color: white;
-  transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow:
@@ -63,9 +62,11 @@
 }
 
 .glass-nav-item.active {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
   color: white;
-  font-weight: 600;
+  font-weight: 500;
+  /* Match non-active to prevent shift */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow:
     0 8px 25px rgba(0, 0, 0, 0.2),
@@ -114,6 +115,11 @@
 /* Dropdown Styles */
 .nav-item-wrapper {
   position: relative;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item-wrapper:hover {
+  transform: translateY(-2px);
 }
 
 .dropdown-container {
@@ -149,9 +155,19 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: -1;
   /* Prevent capturing clicks when closed */
-  margin-top: 8px;
+  margin-top: 10px;
   pointer-events: none;
-  /* Double protection */
+}
+
+/* Add an invisible bridge to prevent losing hover state when moving mouse to menu */
+.dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 0;
+  right: 0;
+  height: 15px;
+  background: transparent;
 }
 
 .dropdown-menu.open {
@@ -209,7 +225,8 @@
 .dropdown-item.active {
   background: rgba(255, 255, 255, 0.2);
   color: white;
-  font-weight: 600;
+  font-weight: 500;
+  /* Match non-active to prevent shift */
   border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow:
     0 6px 20px rgba(0, 0, 0, 0.2),

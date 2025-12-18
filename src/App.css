@@ -1,20 +1,31 @@
-/* Global Styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg-color: #0b0c13;
+  --text-color: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.15);
+  --header-bg: rgba(11, 12, 19, 0.8);
+  --nav-item-color: #9ca3af;
+  --nav-item-hover: #ffffff;
+  --scrollP: 0%;
+}
+
+body[data-theme='light'] {
+  --bg-color: #f5f6f8;
+  --text-color: #111827;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --header-bg: rgba(245, 246, 248, 0.9);
+  --nav-item-color: #4b5563;
+  --nav-item-hover: #111827;
 }
 
 body {
   font-family: 'Google Sans', 'Roboto', 'Segoe UI', Talisman, 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.6;
-  color: #ffffff;
+  color: var(--text-color);
   overflow-x: hidden;
-  background: #0b0c13; /* simple neutral background */
+  background: var(--bg-color);
   position: relative;
+  transition: background 0.3s ease, color 0.3s ease;
 }
-
-html { --scrollP: 0%; }
 
 /* Pages that opt-out of global background */
 body.no-bg {
@@ -23,7 +34,9 @@ body.no-bg {
 }
 
 /* Subtle overlay for better text readability */
-body::before { display: none; }
+body::before {
+  display: none;
+}
 
 
 
@@ -72,7 +85,8 @@ body.no-bg::before {
 
 .main-content {
   flex: 1;
-  padding-bottom: 96px; /* Prevent content from merging into footer */
+  padding-bottom: 96px;
+  /* Prevent content from merging into footer */
 }
 
 /* Container */
@@ -134,14 +148,14 @@ body.no-bg::before {
 /* Section Styles */
 .section {
   padding: 80px 0;
-  color: #ffffff;
+  color: var(--text-color);
 }
 
 .section-title {
   text-align: center;
   font-size: 2.5rem;
   margin-bottom: 20px;
-  color: #ffffff;
+  color: var(--text-color);
   position: relative;
 }
 
@@ -169,7 +183,7 @@ body.no-bg::before {
 
 /* Card Styles */
 .card {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--card-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: 15px;
@@ -177,7 +191,7 @@ body.no-bg::before {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   transition: all 0.3s ease;
   border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #ffffff;
+  color: var(--text-color);
 }
 
 .card:hover {
@@ -194,6 +208,7 @@ body.no-bg::before {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -209,28 +224,28 @@ body.no-bg::before {
   .container {
     padding: 0 15px;
   }
-  
+
   .section {
     padding: 60px 0;
   }
-  
+
   .section-title {
     font-size: 2rem;
   }
-  
+
   .section-subtitle {
     font-size: 1rem;
   }
-  
+
   .btn {
     padding: 10px 25px;
     font-size: 14px;
   }
-  
+
   .card {
     padding: 20px;
   }
-  
+
   .grid {
     gap: 1.5rem;
   }
@@ -270,16 +285,16 @@ html::-webkit-scrollbar-thumb {
   .section-title {
     font-size: 1.8rem;
   }
-  
+
   .section-subtitle {
     font-size: 0.9rem;
   }
-  
+
   .btn {
     padding: 8px 20px;
     font-size: 13px;
   }
-  
+
   .card {
     padding: 15px;
   }

@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../firebase';
+import { useApp } from '../context/AppContext';
 import './GlassNav.css';
 
 const GlassNav = ({ onItemClick }) => {
   const location = useLocation();
+  const { t } = useApp();
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isTeamDropdownOpen, setIsTeamDropdownOpen] = useState(false);
@@ -18,12 +20,12 @@ const GlassNav = ({ onItemClick }) => {
   }, []);
 
   const navItems = [
-    { path: '/home', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/events', label: 'Events' },
+    { path: '/home', label: t('home') },
+    { path: '/about', label: t('about') },
+    { path: '/events', label: t('events') },
     {
       path: '/team',
-      label: 'Team',
+      label: t('team'),
       hasDropdown: true,
       dropdownItems: [
         { path: '/team/core', label: 'Core Team' },
@@ -32,11 +34,14 @@ const GlassNav = ({ onItemClick }) => {
         { path: '/team/advisors', label: 'Advisors' }
       ]
     },
-    { path: '/gallery', label: 'Gallery' },
-    { path: '/contact', label: 'Contact' },
+    { path: '/gallery', label: t('gallery') },
+    { path: '/contact', label: t('contact') },
     ...(isLoggedIn
-      ? [{ path: '/profile', label: 'Profile' }]
-      : [{ path: '/login', label: 'Login' }]
+      ? [
+        { path: '/profile', label: 'Profile' },
+        { path: '/settings', label: t('settings') }
+      ]
+      : [{ path: '/login', label: t('login') }]
     )
   ];
 
@@ -47,21 +52,18 @@ const GlassNav = ({ onItemClick }) => {
   };
 
   const handleTeamMouseEnter = () => {
-    // Only show dropdown on desktop (hover)
     if (window.innerWidth > 768) {
       setIsTeamDropdownOpen(true);
     }
   };
 
   const handleTeamMouseLeave = () => {
-    // Only hide dropdown on desktop (hover)
     if (window.innerWidth > 768) {
       setIsTeamDropdownOpen(false);
     }
   };
 
   const handleTeamClick = () => {
-    // Toggle dropdown on mobile (click)
     if (window.innerWidth <= 768) {
       setIsTeamDropdownOpen(!isTeamDropdownOpen);
     }

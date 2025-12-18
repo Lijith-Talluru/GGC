@@ -1,105 +1,102 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from '../firebase';
+import { auth, db } from '../firebase';
+import { doc, getDoc } from 'firebase/firestore';
+import { onAuthStateChanged } from 'firebase/auth';
 import './ProfilePage.css';
 
 const ProfilePage = () => {
     const navigate = useNavigate();
-    const [user, setUser] = useState(null);
-    const [title, setTitle] = useState('');
+    const [userData, setUserData] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            if (!currentUser) {
-                navigate('/login');
+        const unsub = onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                try {
+                    const userDoc = await getDoc(doc(db, 'users', user.uid));
+                    if (userDoc.exists()) {
+                        setUserData(userDoc.data());
+                    } else {
+                        // If user is logged in but has no Firestore data, send to onboarding
+                        navigate('/onboarding');
+                    }
+                } catch (error) {
+                    console.error("Error fetching user data:", error);
+                } finally {
+                    setLoading(false);
+                }
             } else {
-                setUser(currentUser);
-                const storedTitle = localStorage.getItem(`ggc-title-${currentUser.uid}`) || '';
-                setTitle(storedTitle);
+                navigate('/login');
             }
-            setLoading(false);
         });
-        return () => unsubscribe();
+
+        return () => unsub();
     }, [navigate]);
 
-    const handleTitleChange = (newTitle) => {
-        console.log("Setting title to:", newTitle);
-        setTitle(newTitle);
-        if (user) {
-            localStorage.setItem(`ggc-title-${user.uid}`, newTitle);
-        }
-    };
-
-    const handleSignOut = async () => {
-        try {
-            await signOut(auth);
-            navigate('/login');
-        } catch (error) {
-            console.error('Error signing out:', error);
-        }
-    };
-
-    if (loading) return <div className="profile-loading">Loading...</div>;
+    if (loading) {
+        return (
+            <div className="profile-loading">
+                <div className="loader"></div>
+            </div>
+        );
+    }
 
     return (
         <div className="profile-page">
             <div className="profile-container">
                 <div className="profile-header">
-                    <h1>My Profile</h1>
-                    <button className="sign-out-btn" onClick={handleSignOut}>Sign Out</button>
-                </div>
-
-                <div className="profile-card">
                     <div className="profile-avatar">
-                        {user?.photoURL ? (
-                            <img src={user.photoURL} alt="Profile" />
+                        {userData?.profilePic ? (
+                            <img src={userData.profilePic} alt={userData.fullName} />
                         ) : (
                             <div className="avatar-placeholder">
-                                {user?.displayName?.charAt(0) || user?.email?.charAt(0) || '?'}
+                                {userData?.fullName?.charAt(0) || 'U'}
                             </div>
                         )}
                     </div>
+                    <div className="profile-info">
+                        <h1>{userData?.fullName}</h1>
+                        <p className="profile-tagline">{userData?.department} • Year {userData?.year}</p>
+                    </div>
+                </div>
 
-                    <div className="profile-details">
-                        <div className="detail-group">
-                            <label>Display Name</label>
-                            <div className="detail-value">{user?.displayName || 'Not set'}</div>
+                <div className="profile-grid">
+                    <div className="profile-card">
+                        <h3>About Me</h3>
+                        <p>{userData?.bio || "No bio added yet."}</p>
+                    </div>
+
+                    <div className="profile-card">
+                        <h3>Technical Interests</h3>
+                        <div className="interests-tags">
+                            {userData?.interests ? (
+                                userData.interests.split(',').map((interest, index) => (
+                                    <span key={index} className="interest-tag">{interest.trim()}</span>
+                                ))
+                            ) : (
+                                <span>No interests listed.</span>
+                            )}
                         </div>
+                    </div>
 
-                        <div className="detail-group">
-                            <label>Email</label>
-                            <div className="detail-value">{user?.email}</div>
-                        </div>
-
-                        <div className="detail-group">
-                            <label>Preferred Title</label>
-                            <div className="title-selector">
-                                {['Mr.', 'Ms.', 'Mrs.', 'Mx.'].map((opt) => (
-                                    <div
-                                        key={opt}
-                                        role="button"
-                                        tabIndex={0}
-                                        className={`title-btn ${title === opt ? 'active' : ''}`}
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            e.stopPropagation();
-                                            handleTitleChange(opt);
-                                        }}
-                                        onKeyDown={(e) => {
-                                            if (e.key === 'Enter' || e.key === ' ') {
-                                                handleTitleChange(opt);
-                                            }
-                                        }}
-                                        style={{ display: 'inline-block', textAlign: 'center', userSelect: 'none' }}
-                                    >
-                                        {opt}
-                                    </div>
-                                ))}
+                    <div className="profile-card">
+                        <h3>Contact Info</h3>
+                        <div className="contact-details">
+                            <div className="contact-item">
+                                <strong>Email:</strong> {userData?.email}
+                            </div>
+                            <div className="contact-item">
+                                <strong>Phone:</strong> {userData?.phone || 'Not provided'}
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div className="profile-actions">
+                    <button onClick={() => navigate('/settings')} className="edit-profile-btn">
+                        Edit Profile
+                    </button>
                 </div>
             </div>
         </div>

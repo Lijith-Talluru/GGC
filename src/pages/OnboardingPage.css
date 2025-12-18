@@ -1,0 +1,193 @@
+.onboarding-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(66, 133, 244, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(52, 168, 83, 0.1) 0%, transparent 40%);
+    padding: 20px;
+}
+
+.onboarding-card {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 32px;
+    padding: 50px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.onboarding-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.onboarding-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, #a1a1a1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.onboarding-header p {
+    color: #9ca3af;
+    font-size: 1.1rem;
+}
+
+.onboarding-form .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.onboarding-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.onboarding-form .full-width {
+    grid-column: span 2;
+    margin-bottom: 24px;
+}
+
+.onboarding-form label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #9ca3af;
+    margin-left: 4px;
+}
+
+.onboarding-form input,
+.onboarding-form select,
+.onboarding-form textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.onboarding-form input:focus,
+.onboarding-form select:focus,
+.onboarding-form textarea:focus {
+    outline: none;
+    border-color: #4285f4;
+    background: rgba(66, 133, 244, 0.05);
+    box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.1);
+}
+
+.onboarding-btn {
+    width: 100%;
+    background: #4285f4;
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.onboarding-btn:hover:not(:disabled) {
+    background: #3367d6;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(66, 133, 244, 0.2);
+}
+
+.onboarding-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .onboarding-card {
+        padding: 30px 20px;
+    }
+
+    .onboarding-form .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .onboarding-form .full-width {
+        grid-column: span 1;
+    }
+
+    .onboarding-header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Profile Picture Upload Styles */
+.profile-pic-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.profile-pic-preview:hover {
+    border-color: #4285f4;
+    background: rgba(66, 133, 244, 0.05);
+}
+
+.profile-pic-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-pic-placeholder {
+    font-size: 2.5rem;
+    opacity: 0.5;
+}
+
+.file-upload-label {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.file-upload-label:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}

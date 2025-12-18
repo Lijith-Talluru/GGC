@@ -41,8 +41,8 @@ class Particle {
 
     const magnitude = Math.sqrt(towardsTarget.x * towardsTarget.x + towardsTarget.y * towardsTarget.y)
     if (magnitude > 0) {
-      ;(towardsTarget as any).x = (towardsTarget.x / magnitude) * this.maxSpeed * proximityMult
-      ;(towardsTarget as any).y = (towardsTarget.y / magnitude) * this.maxSpeed * proximityMult
+      ; (towardsTarget as any).x = (towardsTarget.x / magnitude) * this.maxSpeed * proximityMult
+        ; (towardsTarget as any).y = (towardsTarget.y / magnitude) * this.maxSpeed * proximityMult
     }
 
     const steer = {
@@ -245,7 +245,7 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS, fullScreen = false, 
     // Shuffle coordinates for fluid motion
     for (let i = coordsIndexes.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1))
-      ;[coordsIndexes[i], coordsIndexes[j]] = [coordsIndexes[j], coordsIndexes[i]]
+        ;[coordsIndexes[i], coordsIndexes[j]] = [coordsIndexes[j], coordsIndexes[i]]
     }
 
     for (const coordIndex of coordsIndexes) {
@@ -377,14 +377,17 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS, fullScreen = false, 
     } else {
       // For single-word welcome, compute convergence-based progress
       if (!hasCompletedRef.current) {
-        const total = particles.length || 1
         let converged = 0
+        let activeCount = 0
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i]
+          if (p.isKilled) continue
+          activeCount++
           const dx = p.pos.x - p.target.x
           const dy = p.pos.y - p.target.y
           if (dx * dx + dy * dy <= 9) converged++ // within 3px
         }
+        const total = activeCount || 1
         const pct = Math.min(100, Math.floor((converged / total) * 100))
         if (onProgress) onProgress(pct)
         if (pct >= 95) {
@@ -483,24 +486,24 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS, fullScreen = false, 
 
   const containerStyle: React.CSSProperties = fullScreen
     ? {
-        position: "fixed",
-        inset: 0,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#000",
-        padding: 16,
-        zIndex: 50,
-      }
+      position: "fixed",
+      inset: 0,
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      background: "#000",
+      padding: 16,
+      zIndex: 50,
+    }
     : {
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#000",
-        padding: 16,
-      }
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      background: "#000",
+      padding: 16,
+    }
 
   return (
     <div style={containerStyle}>
@@ -527,5 +530,3 @@ export function ParticleTextEffect({ words = DEFAULT_WORDS, fullScreen = false, 
 }
 
 export default ParticleTextEffect
-
-
