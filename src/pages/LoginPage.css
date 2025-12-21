@@ -115,6 +115,7 @@
     font-weight: 600;
     margin-bottom: 0.75rem;
     background: linear-gradient(135deg, white 0%, #b0b0b0 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     letter-spacing: -0.02em;
@@ -140,23 +141,61 @@
     margin-left: 4px;
 }
 
-.login-input {
-    width: 100%;
-    padding: 1rem 1.25rem;
+
+.email-input-wrapper {
+    display: flex;
+    align-items: center;
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 14px;
-    color: white;
-    font-size: 1rem;
-    font-family: 'Inter', sans-serif;
+    padding: 2px;
     transition: all 0.2s ease;
 }
 
-.login-input:focus {
-    outline: none;
+.email-input-wrapper:focus-within {
     border-color: #4285f4;
     background: rgba(66, 133, 244, 0.05);
     box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.1);
+}
+
+.login-input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    flex: 1;
+}
+
+/* Remove default styles for login-input since wrapper handles it */
+/* .login-input was previously handling the border/bg alone - now delegated to wrapper */
+/* Actually we reuse .login-input for Password but we need to split cases or override. */
+/* The easiest way is to add specific overrides for the input INSIDE the wrapper */
+
+.email-input-wrapper .login-input {
+    background: transparent;
+    border: none;
+    padding-right: 0.5rem;
+    box-shadow: none !important;
+}
+
+.email-input-wrapper .login-input:focus {
+    box-shadow: none;
+}
+
+.domain-suffix {
+    padding: 0 1rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+    user-select: none;
+    white-space: nowrap;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    height: 60%;
+    display: flex;
+    align-items: center;
 }
 
 .login-input::placeholder {

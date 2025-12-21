@@ -89,6 +89,24 @@ li {
   margin: 0;
 }
 
+/* V2 Home Page Styles */
+.home-page-v2 {
+  min-height: 100vh;
+  position: relative;
+  background: var(--bg-color);
+  color: var(--text-color);
+  width: 100%;
+}
+
+.home-extra-content {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-color);
+  color: var(--text-color);
+  padding: 4rem 0;
+  min-height: 50vh;
+}
+
 .home-page {
   min-height: 100vh;
   position: relative;
@@ -97,8 +115,8 @@ li {
   background-repeat: no-repeat;
   background-position: center center;
   background-attachment: scroll;
-  background-color: #000;
-  color: #ffffff;
+  background-color: var(--bg-color);
+  color: var(--text-color);
 }
 
 /* Overlay removed to show original image without darkening */
@@ -649,8 +667,10 @@ li {
 
 /* Home Page V2 Styles */
 .home-page-v2 {
-  background: #0b0c10;
+  background: transparent;
   color: #fff;
+  position: relative;
+  overflow-x: hidden;
 }
 
 .home-actions-v2 {
@@ -662,8 +682,11 @@ li {
 
 .home-extra-content {
   padding: 100px 0;
-  background: #0b0c10;
+  background: rgba(11, 12, 16, 0.6);
+  backdrop-filter: blur(10px);
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 .home-extra-content h2 {

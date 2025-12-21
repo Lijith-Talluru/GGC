@@ -61,7 +61,7 @@ export type HeroScrollVideoProps = {
 ========================= */
 
 const DEFAULTS = {
-    initialBoxSize: 360,
+    initialBoxSize: 600,
     targetSize: "fullscreen" as const,
     scrollHeightVh: 280,
     overlayBlur: 0, // FIXED: Set to 0 to remove blur
@@ -133,8 +133,6 @@ export const HeroScrollVideo: React.FC<HeroScrollVideoProps> = ({
     const containerRef = useRef<HTMLDivElement | null>(null);
     const headlineRef = useRef<HTMLDivElement | null>(null);
     const overlayRef = useRef<HTMLDivElement | null>(null);
-    const overlayCaptionRef = useRef<HTMLDivElement | null>(null);
-    const overlayContentRef = useRef<HTMLDivElement | null>(null);
 
     const isClient = typeof window !== "undefined";
 
@@ -217,8 +215,6 @@ export const HeroScrollVideo: React.FC<HeroScrollVideoProps> = ({
 
             const container = containerRef.current!;
             const overlayEl = overlayRef.current!;
-            const overlayCaption = overlayCaptionRef.current!;
-            const overlayContent = overlayContentRef.current!;
             const headline = headlineRef.current!;
 
             // Darkening overlay inside the media box
@@ -282,7 +278,7 @@ export const HeroScrollVideo: React.FC<HeroScrollVideoProps> = ({
             // Target size
             const target = (() => {
                 if (targetSize === "fullscreen") {
-                    return { width: "95vw", height: "92vh", borderRadius: 0 };
+                    return { width: "95vw", height: "85vh", borderRadius: 0 };
                 }
                 return {
                     width: `${targetSize.widthVw ?? 92}vw`,
@@ -300,11 +296,6 @@ export const HeroScrollVideo: React.FC<HeroScrollVideoProps> = ({
                 clipPath: "inset(0 0 0 0)",
             });
             gsap.set(overlayEl, { clipPath: "inset(100% 0 0 0)" });
-            gsap.set(overlayContent, {
-                filter: "none", // FIXED: Removed blur
-                scale: 1.05,
-            });
-            gsap.set([overlayContent, overlayCaption], { y: 30 });
 
             // Animate the container to expand
             mainTl
@@ -318,15 +309,6 @@ export const HeroScrollVideo: React.FC<HeroScrollVideoProps> = ({
                     },
                     0
                 )
-                // Darken as it expands
-                .to(
-                    overlayDarkenEl,
-                    {
-                        backgroundColor: "rgba(0,0,0,0.4)",
-                        ease: "power2.out",
-                    },
-                    0
-                )
                 // Reveal overlay panel
                 .to(
                     overlayEl,
@@ -336,18 +318,6 @@ export const HeroScrollVideo: React.FC<HeroScrollVideoProps> = ({
                         ease: overlayEase,
                     },
                     overlayRevealDelay
-                )
-                // Content slides in and unblurs
-                .to(overlayCaption, { y: 0, ease: overlayEase }, overlayRevealDelay + 0.05)
-                .to(
-                    overlayContent,
-                    {
-                        y: 0,
-                        filter: "none", // FIXED: Removed blur
-                        scale: 1,
-                        ease: overlayEase,
-                    },
-                    overlayRevealDelay + 0.05
                 );
 
             // Try to play video
@@ -472,18 +442,7 @@ export const HeroScrollVideo: React.FC<HeroScrollVideoProps> = ({
 
                         {/* overlay that reveals */}
                         <div className="hsv-overlay" ref={overlayRef}>
-                            {overlay?.caption ? (
-                                <div className="hsv-caption" ref={overlayCaptionRef}>
-                                    {overlay.caption}
-                                </div>
-                            ) : null}
-                            <div className="hsv-overlay-content" ref={overlayContentRef}>
-                                {overlay?.heading ? <h3>{overlay.heading}</h3> : null}
-                                {overlay?.paragraphs?.map((p, i) => (
-                                    <p key={i}>{p}</p>
-                                ))}
-                                {overlay?.extra}
-                            </div>
+                            {/* Overlay text removed as per user request */}
                         </div>
                     </div>
                 </div>
@@ -494,19 +453,19 @@ export const HeroScrollVideo: React.FC<HeroScrollVideoProps> = ({
         /* System theme: define light defaults, override in dark */
         .hsv-root {
           /* Light */
-          --bg: var(--bg);
-          --text: #ffffff; /* FIXED: Standardized text color */
+          --bg: var(--bg-color);
+          --text: var(--text-color); 
           --muted: #9ca3af;
           --muted-bg: rgba(255,255,255,0.06);
           --muted-border: rgba(255,255,255,0.12);
-          --overlay-bg: rgba(0,0,0,0.42);
+          --overlay-bg: transparent; /* FIXED: Removed black overlay */
           --overlay-text: #ffffff;
           --accent: #4285f4;    /* Google Blue */
           --accent-2: #34a853;  /* Google Green */
           --shadow: 0 10px 30px rgba(0,0,0,0.08);
 
           color-scheme: dark;
-          background: #0b0c10;
+          background: var(--bg);
           color: var(--text);
           font-family: 'Google Sans', Inter, system-ui, sans-serif;
           overflow-x: clip;
@@ -591,12 +550,13 @@ export const HeroScrollVideo: React.FC<HeroScrollVideoProps> = ({
           height: 100vh;
           display: grid;
           place-items: center;
+          padding-bottom: 12vh;
         }
 
         .hsv-media {
           position: relative;
-          width: var(--initial-size);
-          height: var(--initial-size);
+          width: min(var(--initial-size), 90vw);
+          height: min(var(--initial-size), 90vw);
           border-radius: 20px;
           overflow: hidden;
           background: #000;

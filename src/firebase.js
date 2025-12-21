@@ -34,10 +34,12 @@ export const githubProvider = new GithubAuthProvider();
 
 // Analytics
 let analytics = null;
-try {
-  analytics = getAnalytics(app);
-} catch (e) {
-  // Ignored
+if (typeof window !== 'undefined' && process.env.NODE_ENV === 'production') {
+  try {
+    analytics = getAnalytics(app);
+  } catch (e) {
+    console.warn("Firebase Analytics failed to initialize:", e);
+  }
 }
 
 export { analytics };

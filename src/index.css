@@ -13,9 +13,12 @@ code {
 }
 
 /* Ensure full-viewport layout so full-screen overlays/canvas can cover the page */
-html, body, #root {
+html,
+body,
+#root {
   height: 100%;
 }
+
 .App {
   min-height: 100%;
 }

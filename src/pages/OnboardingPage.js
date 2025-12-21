@@ -49,9 +49,15 @@ const OnboardingPage = () => {
 
                 // Upload image if selected
                 if (image) {
-                    const storageRef = ref(storage, `profile_pics/${user.uid}`);
-                    await uploadBytes(storageRef, image);
-                    profilePicUrl = await getDownloadURL(storageRef);
+                    try {
+                        const storageRef = ref(storage, `profile_pics/${user.uid}`);
+                        await uploadBytes(storageRef, image);
+                        profilePicUrl = await getDownloadURL(storageRef);
+                    } catch (storageError) {
+                        console.error("Image upload failed:", storageError);
+                        alert("Note: Profile picture could not be uploaded due to a server issue. Your profile will be saved without it.");
+                        // Proceed without the image
+                    }
                 }
 
                 await setDoc(doc(db, 'users', user.uid), {

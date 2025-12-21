@@ -12,6 +12,7 @@ import {
     MdLogout
 } from 'react-icons/md';
 import './SettingsPage.css';
+import ThemeSwitch from '../components/ThemeSwitch';
 
 const SettingsPage = () => {
     const navigate = useNavigate();
@@ -246,14 +247,10 @@ const SettingsPage = () => {
                                         <h3>{t('darkMode')}</h3>
                                         <p>Use the dark color palette throughout the app</p>
                                     </div>
-                                    <label className="switch">
-                                        <input
-                                            type="checkbox"
-                                            checked={theme === 'dark'}
-                                            onChange={toggleTheme}
-                                        />
-                                        <span className="slider"></span>
-                                    </label>
+                                    <ThemeSwitch
+                                        checked={theme === 'dark'}
+                                        onChange={toggleTheme}
+                                    />
                                 </div>
                                 <div className="settings-group" style={{ marginTop: '20px' }}>
                                     <label>{t('language')}</label>

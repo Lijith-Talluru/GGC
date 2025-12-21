@@ -1,11 +1,8 @@
 import React from 'react';
-import { useApp } from '../context/AppContext';
 import HeroScrollVideo from '../components/ui/scroll-animated-video';
 import './HomePage.css';
 
 const HomePage = () => {
-  const { t } = useApp();
-
   return (
     <div className="home-page-v2">
       <HeroScrollVideo
@@ -18,7 +15,7 @@ const HomePage = () => {
             <p>Google Technologies</p>
           </>
         }
-        media="https://assets.mixkit.co/videos/preview/mixkit-stars-in-the-night-sky-loop-animation-14030-large.mp4"
+        media="/scroll-video.mp4?v=1"
         overlay={{
           caption: "MISSION • 2025",
           heading: "Redefining the Future",
@@ -43,6 +40,14 @@ const HomePage = () => {
       {/* Additional sections can go here */}
       <section className="home-extra-content">
         <div className="container">
+          <div className="reference-section" style={{ marginBottom: '4rem', textAlign: 'center' }}>
+            <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', color: '#4285F4' }}>Reference</h3>
+            <p style={{ maxWidth: '600px', margin: '0 auto', opacity: 0.8 }}>
+              This section serves as a reference point after the video animation.
+              Here you can find additional details, useful links, or contact information relevant to the Genesis Club's activities.
+            </p>
+          </div>
+
           <h2>Ready to Ignite?</h2>
           <p>Join the Genesis Club and be part of the most active tech community on campus.</p>
         </div>

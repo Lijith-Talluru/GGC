@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import WelcomePage from './pages/WelcomePage';
+
 
 // Lazy-load route pages to reduce initial bundle and speed up dev server
 const HomePage = React.lazy(() => import('./pages/HomePage'));
@@ -48,11 +48,18 @@ function App() {
     <Router>
       <Suspense fallback={<div className="route-fallback" />}>
         <Routes>
-          {/* Show WelcomePage at root, it will navigate to /home when done */}
-          <Route path="/" element={<WelcomePage />} />
-
-          {/* Keep explicit /welcome path as well */}
-          <Route path="/welcome" element={<WelcomePage />} />
+          {/* Root path shows HomePage */}
+          <Route path="/" element={
+            <div className="App">
+              <div className="app-content">
+                <Header />
+                <main className="main-content">
+                  <HomePage />
+                </main>
+                <Footer />
+              </div>
+            </div>
+          } />
 
           {/* Login page with minimal layout */}
           <Route path="/login" element={<LoginPage />} />
